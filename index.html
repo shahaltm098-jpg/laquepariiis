@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAQUE - Premium Luxury Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- PREMIUM LUXURY LOGO PRELOADER SYSTEM --- */
+        #laque-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffffff;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 1.2s cubic-bezier(0.85, 0, 0.15, 1), visibility 1.2s cubic-bezier(0.85, 0, 0.15, 1);
+            overflow: hidden;
+        }
+
+        .preloader-logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .preloader-logo-img {
+            max-width: 320px;
+            width: 70vw;
+            height: auto;
+            object-fit: contain;
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+            animation: luxuryLogoReveal 1.8s cubic-bezier(0.075, 0.82, 0.165, 1) forwards 0.2s;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.08));
+        }
+
+        @keyframes luxuryLogoReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.85) translateY(30px);
+                filter: blur(8px) drop-shadow(0 0px 0px rgba(0,0,0,0));
+            }
+            50% {
+                opacity: 1;
+                filter: blur(0px) drop-shadow(0 15px 25px rgba(0,0,0,0.08));
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0px) drop-shadow(0 15px 25px rgba(0,0,0,0.08));
+            }
+        }
+
+        .scroll-container {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.4s cubic-bezier(0.25, 1, 0.5, 1), transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body.site-ready .scroll-container {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Base Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* --- THEME ROOT CONFIGURATION --- */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #1a1a1a;
+            --panel-logo-color: #1a1a1a;
+            --panel-sub-color: #666666;
+            --home-bg: linear-gradient(135deg, #ffffff 0%, #edf2f7 100%);
+            --home-border: rgba(0, 0, 0, 0.05);
+            --home-shadow: 0 30px 70px rgba(0, 0, 0, 0.05);
+            --search-bg: rgba(255, 255, 255, 0.85);
+            --search-border: rgba(0, 0, 0, 0.08);
+            --search-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --search-input-bg: #ffffff;
+            --search-input-border: rgba(0,0,0,0.1);
+            --icon-stroke: #1a1a1a;
+            --icon-hover: rgba(0,0,0,0.05);
+            --menu-link-color: rgba(0, 0, 0, 0.55);
+            --menu-link-hover: #1a1a1a;
+            --contact-btn-border: #1a1a1a;
+            --contact-btn-text: #1a1a1a;
+            --contact-btn-hover-bg: #1a1a1a;
+            --contact-btn-hover-text: #ffffff;
+            --hero-desc-color: #555555;
+            --explore-btn-bg: #1a1a1a;
+            --explore-btn-text: #ffffff;
+            --gallery-section-bg: #fafbfc;
+            --gallery-section-border: rgba(0, 0, 0, 0.03);
+            --curve-card-bg: #ffffff;
+            --curve-card-border: rgba(255,255,255,0.9);
+            --curve-card-shadow: 0 30px 60px rgba(0,0,0,0.18), 0 10px 20px rgba(0,0,0,0.08);
+            --curve-center-shadow: 0 45px 90px rgba(0,0,0,0.3);
+            --about-bg: linear-gradient(135deg, #ffffff 0%, #edf2f7 100%);
+            --about-border: rgba(0, 0, 0, 0.05);
+            --about-desc-color: #444444;
+            --about-visual-bg: #1a1a1a;
+            --about-visual-border: transparent;
+
+            --products-bg: #f8f9fa;
+            --products-border: rgba(0, 0, 0, 0.05);
+            --grid-item-bg: #ffffff;
+            --grid-item-border: rgba(0, 0, 0, 0.06);
+            --grid-item-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --grid-text: #1a1a1a;
+            --grid-price: #555555;
+            --grid-btn-bg: #1a1a1a;
+            --grid-btn-text: #ffffff;
+            --grid-btn-hover: #333333;
+            --carousel-text: #1a1a1a;
+            --carousel-subtext: #555555;
+            --dot-bg: rgba(0, 0, 0, 0.2);
+            --dot-active: #1a1a1a;
+
+            --section-split-bg: #f1f3f5;
+            --badge-bg: #1a1a1a;
+            --badge-text: #ffffff;
+
+            --testimonial-card-bg: rgba(0, 0, 0, 0.03);
+            --testimonial-card-border: rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b0c10;
+            --text-color: #ffffff;
+            --panel-logo-color: #ffffff;
+            --panel-sub-color: #999999;
+            --home-bg: linear-gradient(135deg, #111625 0%, #0b0c10 100%);
+            --home-border: rgba(255, 255, 255, 0.05);
+            --home-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+            --search-bg: rgba(15, 15, 15, 0.85);
+            --search-border: rgba(255, 255, 255, 0.08);
+            --search-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            --search-input-bg: #111111;
+            --search-input-border: rgba(255,255,255,0.1);
+            --icon-stroke: #ffffff;
+            --icon-hover: rgba(255,255,255,0.1);
+            --menu-link-color: rgba(255, 255, 255, 0.6);
+            --menu-link-hover: #ffffff;
+            --contact-btn-border: #ffffff;
+            --contact-btn-text: #ffffff;
+            --contact-btn-hover-bg: #ffffff;
+            --contact-btn-hover-text: #000000;
+            --hero-desc-color: #cccccc;
+            --explore-btn-bg: #ffffff;
+            --explore-btn-text: #000000;
+            --gallery-section-bg: #121318;
+            --gallery-section-border: rgba(255,255,255,0.05);
+            --curve-card-bg: #1c1d24;
+            --curve-card-border: rgba(255,255,255,0.08);
+            --curve-card-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            --curve-center-shadow: 0 45px 90px rgba(0,0,0,0.65);
+            --about-bg: linear-gradient(135deg, #121318 0%, #0b0c10 100%);
+            --about-border: rgba(255, 255, 255, 0.05);
+            --about-desc-color: #cccccc;
+            --about-visual-bg: #1c1d24;
+            --about-visual-border: rgba(255,255,255,0.1);
+
+            --products-bg: linear-gradient(135deg, #111625 0%, #0b0c10 100%);
+            --products-border: rgba(255, 255, 255, 0.05);
+            --grid-item-bg: #161a29;
+            --grid-item-border: rgba(255,255,255,0.08);
+            --grid-item-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            --grid-text: #ffffff;
+            --grid-price: #8a9baf;
+            --grid-btn-bg: #ffffff;
+            --grid-btn-text: #000000;
+            --grid-btn-hover: #e2e8f0;
+            --carousel-text: #ffffff;
+            --carousel-subtext: #cccccc;
+            --dot-bg: rgba(255,255,255,0.3);
+            --dot-active: #ffffff;
+
+            --section-split-bg: #121318;
+            --badge-bg: #ffffff;
+            --badge-text: #0b0c10;
+
+            --testimonial-card-bg: #161a29;
+            --testimonial-card-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background-color 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+            perspective: 1200px;
+        }
+
+        body.products-active {
+            background: var(--products-bg) !important;
+        }
+
+        /* --- FIXED SIDE PANEL LAYOUT --- */
+        .main-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            padding: 25px;
+            z-index: 5;
+            pointer-events: none; 
+        }
+
+        .left-panel {
+            width: 15%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 10px;
+            pointer-events: auto;
+        }
+
+        .vertical-logo {
+            font-family: 'Syne', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--panel-logo-color);
+            transform: rotate(-90deg) translateX(-60px);
+            transform-origin: left top;
+            white-space: nowrap;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        body.products-active .vertical-logo {
+            color: var(--panel-logo-color);
+        }
+
+        .vertical-logo:hover {
+            color: #8a9baf !important;
+            letter-spacing: 6px;
+        }
+
+        .follow-us {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: var(--panel-sub-color);
+            line-height: 2;
+            transition: color 0.4s ease;
+        }
+        body.products-active .follow-us {
+            color: var(--panel-sub-color);
+        }
+
+        /* --- TOP RIGHT SEARCH & THEME BUTTON CONTAINER --- */
+        .absolute-search-container {
+            position: fixed;
+            top: 45px;
+            right: 4%;
+            z-index: 200; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon-btn, .theme-toggle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .search-icon-btn:hover, .theme-toggle-btn:hover {
+            background-color: var(--icon-hover);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        body.products-active .search-icon-btn:hover,
+        body.products-active .theme-toggle-btn:hover {
+            background-color: var(--icon-hover);
+        }
+
+        .search-icon-btn svg, .theme-toggle-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: var(--icon-stroke);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke 0.4s ease;
+        }
+
+        body.products-active .search-icon-btn svg,
+        body.products-active .theme-toggle-btn svg {
+            stroke: var(--icon-stroke);
+        }
+
+        .theme-toggle-btn .sun-icon { display: none; }
+        [data-theme="dark"] .theme-toggle-btn .sun-icon { display: block; }
+        [data-theme="dark"] .theme-toggle-btn .moon-icon { display: none; }
+
+        .search-input-container {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 15px;
+            background: var(--search-bg);
+            border: 1px solid var(--search-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 15px;
+            border-radius: 20px;
+            width: 280px;
+            box-shadow: var(--search-shadow);
+            opacity: 0;
+            transform: translateY(10px) scale(0.95);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .search-input-container.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .search-input-container input {
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--search-input-border);
+            outline: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            background: var(--search-input-bg);
+            color: var(--text-color);
+        }
+
+        .search-results {
+            margin-top: 10px;
+            max-height: 180px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background-color: var(--icon-hover);
+        }
+
+        .search-result-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .search-result-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-result-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        /* --- PAGE VIEWS WRAPPER --- */
+        .scroll-container {
+            position: relative;
+            width: 85%;
+            margin-left: 15%;
+            z-index: 2;
+            padding: 25px 25px 25px 0;
+        }
+
+        .page-view {
+            width: 100%;
+            border-radius: 45px;
+            padding: 5% 8%;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        #home-view {
+            height: calc(100vh - 50px);
+            background: var(--home-bg);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--home-border);
+            box-shadow: var(--home-shadow);
+            margin-bottom: 40px;
+            transition: background 0.9s ease, color 0.9s ease, border-color 0.9s ease;
+        }
+
+        /* --- GLASS ORBS WITH PHYSICS --- */
+        .glass-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.4), 
+                        inset -10px -10px 25px rgba(0, 0, 0, 0.03), 
+                        0 30px 60px rgba(0, 0, 0, 0.12);
+            z-index: 3;
+            cursor: grab;
+            user-select: none;
+            touch-action: none;
+        }
+        .glass-orb::after {
+            content: '';
+            position: absolute;
+            top: 12%; left: 15%;
+            width: 25%; height: 15%;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            transform: rotate(-30deg);
+        }
+        .glass-orb:active { cursor: grabbing; }
+        .orb-1 { width: 130px; height: 130px; top: 18%; left: 46%; }
+        .orb-2 { width: 90px; height: 90px; bottom: 25%; right: 12%; }
+
+        .top-nav {
+            position: absolute;
+            top: 45px;
+            left: 8%;
+            right: 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .menu-links a {
+            color: var(--menu-link-color);
+            text-decoration: none;
+            margin-right: 35px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .menu-links a:hover {
+            color: var(--menu-link-hover);
+            transform: translateY(-3px) scale(1.08);
+        }
+
+        .contact-btn {
+            border: 1px solid var(--contact-btn-border);
+            padding: 11px 28px;
+            border-radius: 25px;
+            background: transparent;
+            color: var(--contact-btn-text);
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-right: 60px;
+        }
+
+        body.products-active .contact-btn {
+            border-color: var(--contact-btn-border);
+            color: var(--contact-btn-text);
+        }
+
+        .contact-btn:hover {
+            background-color: var(--contact-btn-hover-bg);
+            color: var(--contact-btn-hover-text);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .hero-text { width: 48%; z-index: 4; }
+        
+        .three-d-text {
+            display: flex;
+            font-family: 'Syne', sans-serif;
+            font-size: 62px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            transform-style: preserve-3d;
+        }
+
+        .three-d-text span {
+            display: inline-block;
+            transition: transform 0.4s ease-out, opacity 0.4s ease-out;
+        }
+
+        .hero-text p { font-size: 15px; color: var(--hero-desc-color); line-height: 1.7; margin-bottom: 35px; transition: color 0.8s ease; }
+
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            background: var(--explore-btn-bg);
+            color: var(--explore-btn-text);
+            padding: 16px 38px;
+            border-radius: 35px;
+            border: none;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .explore-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.18); }
+
+        .main-image-container {
+            width: 45%; height: 82vh;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.08);
+            z-index: 2;
+            position: relative;
+        }
+        .main-image-container img { width: 100%; height: 100%; object-fit: cover; }
+
+        .image-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 100%;
+            color: #ffffff;
+            pointer-events: none;
+            z-index: 5;
+            padding: 0 10px;
+        }
+
+        .image-overlay h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 55px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .image-overlay p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 9px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            opacity: 0.9;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- TESTIMONIALS DUAL AUTO-SLIDER SECTION (Appinvento Style) --- */
+        .testimonials-section {
+            margin: 60px 0;
+            padding: 40px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .testimonials-section::before,
+        .testimonials-section::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 150px;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .testimonials-section::before {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-color), transparent);
+        }
+
+        .testimonials-section::after {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-color), transparent);
+        }
+
+        .marquee-wrapper {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            min-width: 100%;
+        }
+
+        /* Upper Row: Left auto-slide animation */
+        .marquee-left {
+            animation: scrollLeft 30s linear infinite;
+        }
+
+        /* Lower Row: Right auto-slide animation */
+        .marquee-right {
+            animation: scrollRight 30s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-content {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollLeft {
+            from { transform: translateX(0%); }
+            to { transform: translateX(-100%); }
+        }
+
+        @keyframes scrollRight {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0%); }
+        }
+
+        .t-card {
+            width: 340px;
+            background: var(--testimonial-card-bg);
+            border: 1px solid var(--testimonial-card-border);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .t-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-color);
+        }
+
+        .t-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .t-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .t-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .t-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .t-info span {
+            font-size: 12px;
+            color: var(--panel-sub-color);
+        }
+
+        .t-quote {
+            font-size: 24px;
+            opacity: 0.2;
+            color: var(--text-color);
+            font-family: serif;
+        }
+
+        .t-stars {
+            color: #ffc107;
+            font-size: 14px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .t-text {
+            font-size: 13.5px;
+            color: var(--hero-desc-color);
+            line-height: 1.6;
+        }
+
+        #products-view {
+            background: var(--products-bg);
+            color: var(--text-color); 
+            display: none; 
+            flex-direction: column;
+            position: relative;
+            border: 1px solid var(--products-border);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.2);
+            perspective: 1200px;
+            padding-bottom: 60px;
+            transition: background-color 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        [data-theme="dark"] #products-view {
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+        }
+
+        .products-back-btn {
+            position: absolute;
+            top: 35px;
+            left: 5%;
+            background: transparent;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
+            padding: 9px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 1px;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        .products-back-btn:hover { background: var(--text-color); color: var(--bg-color); }
+
+        .carousel-container {
+            width: 100%;
+            height: 48vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-top: 60px;
+            transform-style: preserve-3d;
+            touch-action: none; 
+            padding-top: 30px; 
+        }
+
+        .carousel-track {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: grab;
+            overflow: visible; 
+        }
+        .carousel-track:active { cursor: grabbing; }
+
+        .carousel-item {
+            position: absolute;
+            width: 260px;
+            height: 350px;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid var(--products-border);
+            pointer-events: none; 
+        }
+        [data-theme="dark"] .carousel-item {
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+        .carousel-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .product-info-wrapper {
+            width: 100%;
+            text-align: center;
+            min-height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .info-track { width: 100%; max-width: 650px; position: relative; height: 140px; overflow: hidden; }
+        .info-content-holder { position: absolute; width: 100%; top: 0; left: 0; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+        .info-block { height: 140px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .info-block .tag { font-size: 11px; text-transform: uppercase; color: var(--carousel-subtext); letter-spacing: 3px; margin-bottom: 5px; }
+        .info-block h2 { font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800; text-transform: uppercase; color: var(--carousel-text); margin-bottom: 5px; }
+        .info-block p { font-size: 13px; color: var(--carousel-subtext); line-height: 1.5; margin-bottom: 8px; }
+        .info-block .price { font-size: 18px; font-weight: 600; color: var(--carousel-text); border-bottom: 2px solid var(--carousel-text); margin-bottom: 10px; }
+
+        .horizontal-nav-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 50px; }
+        .h-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot-bg); cursor: pointer; transition: all 0.3s ease; }
+        .h-dot.active { background: var(--dot-active); transform: scale(1.4); }
+
+        .products-grid-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 40px 0 20px 0;
+            padding-left: 20px;
+            border-left: 4px solid var(--text-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .grid-item {
+            background: var(--grid-item-bg);
+            border: 1px solid var(--grid-item-border);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--grid-item-shadow);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .grid-item:hover {
+            border-color: var(--text-color);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+
+        .grid-image-wrapper {
+            width: 100%;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .grid-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .grid-item:hover .grid-image-wrapper img { transform: scale(1.05); }
+        .grid-item h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px; color: var(--grid-text); }
+        .grid-item .grid-price { font-size: 16px; color: var(--grid-price); font-weight: 500; margin-bottom: 15px; display: block; }
+
+        .grid-buy-btn {
+            background: var(--grid-btn-bg);
+            color: var(--grid-btn-text);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        .grid-buy-btn:hover { background: var(--grid-btn-hover); transform: scale(1.05); }
+
+        .curved-gallery-section {
+            margin: 80px 0 40px 0;
+            padding: 60px 20px;
+            background: var(--gallery-section-bg);
+            border-radius: 35px;
+            border: 1px solid var(--gallery-section-border);
+            overflow: hidden;
+            position: relative;
+            transition: background 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.9s ease;
+            perspective: 1200px;
+        }
+
+        .gallery-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        #about-view {
+            background: var(--about-bg);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 40px;
+            border: 1px solid var(--about-border);
+            height: auto;
+            transition: background 0.9s ease, color 0.9s ease, border-color 0.9s ease;
+            gap: 40px;
+        }
+
+        .about-content { width: 55%; }
+        .about-content h2 { font-family: 'Syne', sans-serif; font-size: 45px; font-weight: 800; text-transform: uppercase; margin-bottom: 25px; }
+        .about-content p { font-size: 15px; color: var(--about-desc-color); line-height: 1.8; margin-bottom: 20px; transition: color 0.8s ease; }
+
+        .about-visual {
+            width: 35%; height: 420px; background: var(--about-visual-bg); color: white;
+            border-radius: 35px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700;
+            border: 1px solid var(--about-visual-border);
+            transition: background 0.9s ease, border 0.9s ease, transform 0.4s ease;
+        }
+        .about-visual:hover {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        .brand-philosophy-section {
+            margin-top: 40px;
+            background: var(--section-split-bg);
+            border-radius: 45px;
+            padding: 80px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            border: 1px solid var(--about-border);
+            transition: background-color 0.9s ease, border-color 0.9s ease;
+        }
+
+        .philosophy-visual {
+            width: 40%;
+            height: 380px;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .philosophy-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .brand-philosophy-section:hover .philosophy-visual img {
+            transform: scale(1.05);
+        }
+
+        .philosophy-info {
+            width: 50%;
+        }
+
+        .badge {
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .philosophy-info h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .philosophy-info p {
+            font-size: 15px;
+            color: var(--about-desc-color);
+            line-height: 1.8;
+        }
+
+        .premium-features-section {
+            margin: 60px 0 20px 0;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .premium-features-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(1.8rem, 6.5vw, 2.5rem); 
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            line-height: 1.2;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--grid-item-bg);
+            border: 1px solid var(--grid-item-border);
+            border-radius: 24px;
+            padding: 40px 30px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-color);
+        }
+
+        .feature-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--grid-text);
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--carousel-subtext);
+            line-height: 1.6;
+        }
+
+        .contact-section {
+            margin-top: 40px;
+            background: #0f1115;
+            color: #ffffff;
+            padding: 80px 8%;
+            border-radius: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-section p {
+            font-size: 16px;
+            color: #a0aec0;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            line-height: 1.6;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 30px;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .contact-card svg {
+            width: 40px;
+            height: 40px;
+            fill: currentColor;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-card:hover svg { transform: scale(1.15); }
+        .contact-card.instagram svg { color: #e1306c; }
+        .contact-card.whatsapp svg { color: #25d366; }
+        .contact-card.email svg { color: #ea4335; }
+        .contact-card.phone svg { color: #34b7f1; }
+
+        .contact-label { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #718096; }
+        .contact-value { font-size: 18px; font-weight: 600; letter-spacing: 0.5px; }
+
+        .reveal { 
+            opacity: 0; 
+            transform: translateY(60px) scale(0.98); 
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1); 
+        }
+        .reveal-active { 
+            opacity: 1 !important; 
+            transform: translateY(0) scale(1) !important; 
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper { position: relative; width: 100%; height: auto; padding: 10px; }
+            .left-panel { width: 100%; height: 60px; flex-direction: row; padding: 10px; }
+            .vertical-logo { transform: none; font-size: 28px; }
+            .follow-us { display: none; }
+            .absolute-search-container { top: 15px; right: 15px; }
+            .scroll-container { width: 100%; margin-left: 0; padding: 10px; }
+            .page-view { flex-direction: column; height: auto; padding: 40px 20px; }
+            #home-view { height: auto; min-height: calc(100vh - 50px); }
+            .top-nav { position: relative; top: 0; margin-bottom: 35px; width: 100%; }
+            .menu-links a { margin-right: 15px; font-size: 12px; }
+            .contact-btn { margin-right: 0; }
+            .main-image-container { width: 100%; height: 400px; margin-bottom: 35px; }
+            .image-overlay h2 { font-size: 38px; }
+            .hero-text { width: 100%; text-align: center; }
+            .three-d-text { font-size: 36px; justify-content: center; }
+            
+            #products-view { padding: 75px 15px 40px 15px; }
+            .carousel-container { height: 38vh; margin-top: 25px; padding-top: 20px; }
+            .carousel-item { width: 180px; height: 250px; }
+            
+            .products-grid { grid-template-columns: 1fr; gap: 20px; }
+            .grid-image-wrapper { height: 240px; }
+
+            .about-content, .about-visual { width: 100%; text-align: center; }
+            .about-visual { height: 250px; margin-top: 25px; }
+
+            .brand-philosophy-section { flex-direction: column; padding: 40px 20px; gap: 30px; }
+            .philosophy-visual, .philosophy-info { width: 100%; text-align: center; }
+            .philosophy-visual { height: 260px; }
+            .philosophy-info h2 { font-size: 30px; }
+
+            .features-grid { grid-template-columns: 1fr; gap: 20px; }
+
+            .contact-section h2 { font-size: 32px; }
+            .contact-grid { grid-template-columns: 1fr; gap: 15px; }
+            
+            .preloader-logo-img { max-width: 220px; }
+
+            .t-card { width: 280px; padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LUXURY SCREEN PRELOADER LAYER -->
+    <div id="laque-preloader">
+        <div class="preloader-logo-container">
+            <img src="https://i.postimg.cc/FFkgrXrG/1000390059.png" alt="LAQUE Logo" class="preloader-logo-img">
+        </div>
+    </div>
+
+    <div class="absolute-search-container">
+        <button class="theme-toggle-btn" onclick="toggleThemeManual()" aria-label="Toggle Theme">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+
+        <div class="search-wrapper">
+            <button class="search-icon-btn" onclick="toggleSearch(event)" aria-label="Search">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <div class="search-input-container" id="searchInputContainer">
+                <input type="text" id="perfumeSearch" placeholder="Search Perfumes..." oninput="handleSearch()">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="left-panel">
+            <div class="vertical-logo" onclick="showPage('home')">LAQUE.</div>
+            <div class="follow-us">LN / FB / IG <br> © 2026 FRAGRANCES</div>
+        </div>
+    </div>
+
+    <div class="scroll-container">
+        
+        <!-- HOME VIEW -->
+        <div class="page-view" id="home-view">
+            <div class="glass-orb orb-1" id="orb1"></div>
+            <div class="glass-orb orb-2" id="orb2"></div>
+
+            <div class="top-nav">
+                <div class="menu-links">
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#" onclick="showPage('products')">Products</a>
+                    <a href="#about-view">About</a>
+                </div>
+                <button class="contact-btn" onclick="scrollToContact()">Contact Us</button>
+            </div>
+
+            <div class="main-image-container">
+                <img src="https://i.postimg.cc/L6gdV2r3/file-00000000f5c87209895eba17cd879fee.png" alt="LAQUE Fragrance">
+                
+                <div class="image-overlay">
+                    <h2>LAQUE</h2>
+                    <p>PREMIUM LUXURY EXPERIENCE // EXTENSION OF ELITE IDENTITY</p>
+                </div>
+            </div>
+
+            <div class="hero-text">
+                <div class="three-d-text" id="animatedText">
+                    <span>W</span><span>E</span><span>&nbsp;</span>
+                    <span>B</span><span>U</span><span>I</span><span>L</span><span>D</span><span>.</span>
+                </div>
+                <p>Experience the elite art of fragrances crafted by LAQUE. Designed for those who appreciate premium aesthetics.</p>
+                <button class="explore-btn" onclick="showPage('products')">VIEW PRODUCTS COLLECTION &rarr;</button>
+            </div>
+        </div>
+
+        <!-- Home Page 3D Multi-Slider -->
+        <div class="curved-gallery-section reveal" id="curvedGallerySection">
+            <h2 class="gallery-title">Our Signature Creations</h2>
+            <div class="carousel-container" id="homeCarouselContainer" style="margin-top: 20px;">
+                <div class="carousel-track" id="homeCarouselTrack">
+                    <div class="carousel-item"><img src="https://i.postimg.cc/XNPfXjJ9/IMG-20260716-193641.png" alt="Gallery 1"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/8CwWGD9v/IMG-20260716-193615.png" alt="Gallery 2"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/zvHRThBp/IMG-20260716-193546.png" alt="Gallery 3"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/Bn0MQSYz/IMG-20260716-193518.png" alt="Gallery 4"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/8CyHHhp5/IMG-20260716-193435.jpg" alt="Gallery 5"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/FFkZydwM/IMG-20260716-193401.jpg" alt="Gallery 6"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/SxkfbZjb/IMG-20260716-193338.jpg" alt="Gallery 7"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/Qt9pJwY9/IMG-20260716-193419.jpg" alt="Gallery 8"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/SRbz7sMF/IMG-20260716-194158.jpg" alt="Gallery 9"></div>
+                </div>
+            </div>
+            
+            <div class="horizontal-nav-dots" id="homeDots" style="margin-top: 30px; margin-bottom: 0;">
+                <div class="h-dot" onclick="jumpToHomeSlide(0)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(1)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(2)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(3)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(4)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(5)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(6)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(7)"></div>
+                <div class="h-dot" onclick="jumpToHomeSlide(8)"></div>
+            </div>
+        </div>
+
+        <!-- DUAL ROW MARQUEE TESTIMONIALS SECTION (Appinvento Style) -->
+        <div class="testimonials-section reveal" id="testimonialsSection">
+            <h2 class="gallery-title" style="margin-bottom: 30px;">Client Impressions</h2>
+            
+            <!-- ROW 1: Auto Slides Left -->
+            <div class="marquee-wrapper">
+                <div class="marquee-content marquee-left">
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" class="t-avatar" alt="Sophia Turner">
+                                <div class="t-info">
+                                    <h4>Sophia Turner</h4>
+                                    <span>London</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">The experience felt smooth from the first scent note. Super intuitive and surprisingly long-lasting sillage.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" class="t-avatar" alt="Alexander Wright">
+                                <div class="t-info">
+                                    <h4>Alexander Wright</h4>
+                                    <span>Paris</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">LAQUE Noir redefined my signature scent. It gets compliments everywhere I go—pure craftsmanship.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop" class="t-avatar" alt="Elena Rostova">
+                                <div class="t-info">
+                                    <h4>Elena Rostova</h4>
+                                    <span>Milan</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">Exquisite packaging paired with an unforgettable scent. Highly recommended for perfume connoisseurs.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop" class="t-avatar" alt="David Chen">
+                                <div class="t-info">
+                                    <h4>David Chen</h4>
+                                    <span>Tokyo</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">The rare botanical ingredients make all the difference. Lasts effortlessly through long days.</p>
+                    </div>
+                </div>
+
+                <!-- Duplicate content for smooth infinite looping -->
+                <div class="marquee-content marquee-left" aria-hidden="true">
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop" class="t-avatar" alt="Sophia Turner">
+                                <div class="t-info">
+                                    <h4>Sophia Turner</h4>
+                                    <span>London</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">The experience felt smooth from the first scent note. Super intuitive and surprisingly long-lasting sillage.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" class="t-avatar" alt="Alexander Wright">
+                                <div class="t-info">
+                                    <h4>Alexander Wright</h4>
+                                    <span>Paris</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">LAQUE Noir redefined my signature scent. It gets compliments everywhere I go—pure craftsmanship.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop" class="t-avatar" alt="Elena Rostova">
+                                <div class="t-info">
+                                    <h4>Elena Rostova</h4>
+                                    <span>Milan</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">Exquisite packaging paired with an unforgettable scent. Highly recommended for perfume connoisseurs.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop" class="t-avatar" alt="David Chen">
+                                <div class="t-info">
+                                    <h4>David Chen</h4>
+                                    <span>Tokyo</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">The rare botanical ingredients make all the difference. Lasts effortlessly through long days.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: Auto Slides Right -->
+            <div class="marquee-wrapper">
+                <div class="marquee-content marquee-right">
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop" class="t-avatar" alt="Lucas Bennett">
+                                <div class="t-info">
+                                    <h4>Lucas Bennett</h4>
+                                    <span>Sydney</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">I was searching for a fragrance with authentic character. LAQUE Sublime delivered way beyond expectations.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop" class="t-avatar" alt="Maya Chen">
+                                <div class="t-info">
+                                    <h4>Maya Chen</h4>
+                                    <span>Toronto</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">Tried it yesterday and instantly ordered a full bottle. Perfectly balanced notes and striking presence.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop" class="t-avatar" alt="Marcus Vance">
+                                <div class="t-info">
+                                    <h4>Marcus Vance</h4>
+                                    <span>New York</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">The heavy glass bottle and magnetic cap feel incredibly luxury. Truly an extension of elite identity.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop" class="t-avatar" alt="Amara Diop">
+                                <div class="t-info">
+                                    <h4>Amara Diop</h4>
+                                    <span>Dubai</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">Opulent oriental notes crafted with precision. LAQUE is now an essential part of my daily ritual.</p>
+                    </div>
+                </div>
+
+                <!-- Duplicate content for smooth infinite looping -->
+                <div class="marquee-content marquee-right" aria-hidden="true">
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop" class="t-avatar" alt="Lucas Bennett">
+                                <div class="t-info">
+                                    <h4>Lucas Bennett</h4>
+                                    <span>Sydney</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">I was searching for a fragrance with authentic character. LAQUE Sublime delivered way beyond expectations.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop" class="t-avatar" alt="Maya Chen">
+                                <div class="t-info">
+                                    <h4>Maya Chen</h4>
+                                    <span>Toronto</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">Tried it yesterday and instantly ordered a full bottle. Perfectly balanced notes and striking presence.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop" class="t-avatar" alt="Marcus Vance">
+                                <div class="t-info">
+                                    <h4>Marcus Vance</h4>
+                                    <span>New York</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">The heavy glass bottle and magnetic cap feel incredibly luxury. Truly an extension of elite identity.</p>
+                    </div>
+
+                    <div class="t-card">
+                        <div class="t-header">
+                            <div class="t-user">
+                                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop" class="t-avatar" alt="Amara Diop">
+                                <div class="t-info">
+                                    <h4>Amara Diop</h4>
+                                    <span>Dubai</span>
+                                </div>
+                            </div>
+                            <span class="t-quote">”</span>
+                        </div>
+                        <div class="t-stars">★★★★★</div>
+                        <p class="t-text">Opulent oriental notes crafted with precision. LAQUE is now an essential part of my daily ritual.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT VIEW -->
+        <div class="page-view reveal" id="about-view">
+            <div class="about-content">
+                <h2>About LAQUE</h2>
+                <p>LAQUE represents the pinnacle of modern premium perfumery. Born from a vision of absolute luxury, we craft olfactory masterpieces that act as an invisible second skin, expressing your raw power and ultimate refinement.</p>
+                <p>Our ingredients are sourced globally—from the dense, resinous forests of East Asia to the sun-drenched floral valleys of Grasse. Each bottle represents a harmonious fusion of natural botanical marvels and cutting-edge aroma molecular science, delivering unmatched longevity and complex sillage that evolves beautifully on the skin.</p>
+            </div>
+            <div class="about-visual">EST. 2026</div>
+        </div>
+
+        <!-- BRAND PHILOSOPHY SECTION -->
+        <div class="brand-philosophy-section reveal" id="philosophySection">
+            <div class="philosophy-visual">
+                <img src="https://i.postimg.cc/8CyHHhp5/IMG-20260716-193435.jpg" alt="Scent Philosophy">
+            </div>
+            <div class="philosophy-info">
+                <span class="badge">Liquid Philosophy</span>
+                <h2>Scent is a silent language of status</h2>
+                <p>We do not create perfumes merely to smell good; we craft them to create a presence. A signature scent is your unspoken calling card—marking your presence before you speak and leaving a haunting legacy long after you depart. At LAQUE, our olfactory architects blend tradition with intense modernism, evoking deep memories and powerful emotions.</p>
+            </div>
+        </div>
+
+        <!-- PRODUCTS VIEW -->
+        <div class="page-view" id="products-view">
+            <button class="products-back-btn" onclick="showPage('home')">&larr; BACK</button>
+            
+            <div class="carousel-container" id="carouselContainer">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-item"><img src="https://i.postimg.cc/CKxNVy35/file-00000000b3f471fb93c6b93cca362b94.png" alt="LAQUE Noir"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/qRC2kpQQ/file-00000000fd6871fbb1dc6b637b852271.png" alt="LAQUE Motion"></div>
+                    <div class="carousel-item"><img src="https://i.postimg.cc/L6gdV2r3/file-00000000f5c87209895eba17cd879fee.png" alt="LAQUE Sublime"></div>
+                </div>
+            </div>
+
+            <div class="product-info-wrapper">
+                <div class="info-track">
+                    <div class="info-content-holder" id="infoContentHolder">
+                        <div class="info-block">
+                            <span class="tag">Oudh & Tobacco</span>
+                            <h2>LAQUE Noir</h2>
+                            <p>A deep, mysterious blend designed for the bold.</p>
+                            <span class="price">$299.00</span>
+                            <button class="grid-buy-btn" onclick="orderProduct('LAQUE Noir', '$299.00')">Order via WhatsApp</button>
+                        </div>
+                        <div class="info-block">
+                            <span class="tag">Dynamic Motion</span>
+                            <h2>LAQUE Motion</h2>
+                            <p>A liquid energy statement engineered for performance.</p>
+                            <span class="price">$250.00</span>
+                            <button class="grid-buy-btn" onclick="orderProduct('LAQUE Motion', '$250.00')">Order via WhatsApp</button>
+                        </div>
+                        <div class="info-block">
+                            <span class="tag">Royal Velvet</span>
+                            <h2>LAQUE Sublime</h2>
+                            <p>An exquisite elite touch crafted for ultimate luxury.</p>
+                            <span class="price">$250.00</span>
+                            <button class="grid-buy-btn" onclick="orderProduct('LAQUE Sublime', '$250.00')">Order via WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="horizontal-nav-dots">
+                <div class="h-dot" onclick="jumpToSlide(0)"></div>
+                <div class="h-dot" onclick="jumpToSlide(1)"></div>
+                <div class="h-dot" onclick="jumpToSlide(2)"></div>
+            </div>
+
+            <!-- EXCLUSIVE COLLECTION GRID -->
+            <h2 class="products-grid-title reveal">Exclusive Collection</h2>
+            <div class="products-grid">
+                <div class="grid-item reveal">
+                    <div class="grid-image-wrapper"><img src="https://i.postimg.cc/Y0W4M8M4/file-0000000056dc81fab1968cc87bfdf891.png" alt="LAQUE Essence"></div>
+                    <h3>LAQUE Essence</h3>
+                    <span class="grid-price">₹199</span>
+                    <button class="grid-buy-btn" onclick="orderProduct('LAQUE Essence', '₹199')">Order via WhatsApp</button>
+                </div>
+                <div class="grid-item reveal">
+                    <div class="grid-image-wrapper"><img src="https://i.postimg.cc/DzxBRQ2B/file-000000004dd48207afd5f97a1cb795ec.jpg" alt="LAQUE Signature"></div>
+                    <h3>LAQUE Signature</h3>
+                    <span class="grid-price">₹299</span>
+                    <button class="grid-buy-btn" onclick="orderProduct('LAQUE Signature', '₹299')">Order via WhatsApp</button>
+                </div>
+                <div class="grid-item reveal">
+                    <div class="grid-image-wrapper"><img src="https://i.postimg.cc/GmRFRBBz/1000393037.png" alt="LAQUE Prestige"></div>
+                    <h3>LAQUE Prestige</h3>
+                    <span class="grid-price">₹1299</span>
+                    <button class="grid-buy-btn" onclick="orderProduct('LAQUE Prestige', '₹1299')">Order via WhatsApp</button>
+                </div>
+            </div>
+
+            <div class="premium-features-section reveal">
+                <h2>The Signature Standards</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>24-Hour Sillage</h3>
+                        <p>Our ultra-pure perfume oils are concentrated to Extrait de Parfum intensity, guaranteeing an immersive experience that lasts all day and night.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Handcrafted Bottles</h3>
+                        <p>Every bottle is individually hand-polished, featuring a heavy glass base and a custom luxury magnetic closure mechanism that exudes raw power.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Rare Raw Materials</h3>
+                        <p>We work exclusively with ethical harvesters to secure wild agarwood, real bourbon vanilla, and Damascus midnight roses for unparalleled depth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LUXURY CONTACT US SECTION -->
+        <div class="contact-section reveal" id="contactSection">
+            <h2>Contact Us</h2>
+            <p>Connect with our luxury fragrance curators directly.</p>
+            
+            <div class="contact-grid">
+                <a href="https://instagram.com/laqueparis" target="_blank" class="contact-card instagram">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="currentColor" stroke-width="2" fill="none"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2"/></svg>
+                    <span class="contact-label">Instagram</span>
+                    <span class="contact-value">laqueparis</span>
+                </a>
+
+                <a href="https://wa.me/918891712040" target="_blank" class="contact-card whatsapp">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.457 5.709 1.458h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    <span class="contact-label">WhatsApp</span>
+                    <span class="contact-value">+91 8891712040</span>
+                </a>
+
+                <a href="mailto:shahaltm098@gmail.com" class="contact-card email">
+                    <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">shahaltm098@gmail.com</span>
+                </a>
+
+                <a href="tel:+918891712040" class="contact-card phone">
+                    <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                    <span class="contact-label">Call Us</span>
+                    <span class="contact-value">+91 8891712040</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- WHATSAPP DIRECT ORDER SYSTEM ENGINE ---
+        function orderProduct(productName, price) {
+            const phoneNumber = "918891712040"; 
+            const message = `Hello LAQUE!\nI would like to order the following fragrance:\n\n*Product:* ${productName}\n*Price:* ${price}\n\nPlease help me complete my order.`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- PRELOADER LOGIC ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('laque-preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                document.body.classList.add('site-ready');
+            }, 2100); 
+        });
+
+        const perfumes = [
+            { id: 0, name: "LAQUE Noir", category: "Oudh & Tobacco", img: "https://i.postimg.cc/CKxNVy35/file-00000000b3f471fb93c6b93cca362b94.png" },
+            { id: 1, name: "LAQUE Motion", category: "Dynamic Motion", img: "https://i.postimg.cc/qRC2kpQQ/file-00000000fd6871fbb1dc6b637b852271.png" },
+            { id: 2, name: "LAQUE Sublime", category: "Royal Velvet", img: "https://i.postimg.cc/L6gdV2r3/file-00000000f5c87209895eba17cd879fee.png" }
+        ];
+
+        let activeIdx = 0;
+        const totalItems = 3;
+        let productsAutoPlayInterval;
+
+        let activeHomeIdx = 0;
+        const totalHomeItems = 9;
+        let homeAutoPlayInterval;
+
+        function resetScrollReveals() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => el.classList.remove('reveal-active'));
+            triggerScrollReveal();
+        }
+
+        function showPage(pageId) {
+            const homeView = document.getElementById('home-view');
+            const curvedGallerySection = document.getElementById('curvedGallerySection');
+            const testimonialsSection = document.getElementById('testimonialsSection');
+            const productsView = document.getElementById('products-view');
+            const contactSection = document.getElementById('contactSection');
+            const aboutView = document.getElementById('about-view');
+            const philosophySection = document.getElementById('philosophySection');
+            
+            if(pageId === 'products') {
+                document.body.classList.add('products-active');
+                homeView.style.opacity = '0';
+                homeView.style.transform = 'scale(0.95) translateY(-30px)';
+                curvedGallerySection.style.display = 'none';
+                if(testimonialsSection) testimonialsSection.style.display = 'none';
+                contactSection.style.display = 'none';
+                aboutView.style.display = 'none';
+                philosophySection.style.display = 'none';
+                stopHomeAutoPlay(); 
+                setTimeout(() => {
+                    homeView.style.display = 'none';
+                    productsView.style.display = 'flex';
+                    refreshCarousel();
+                    startProductsAutoPlay(); 
+                    window.scrollTo(0,0);
+                    resetScrollReveals();
+                }, 500);
+            } else if(pageId === 'home') {
+                document.body.classList.remove('products-active');
+                productsView.style.opacity = '0';
+                productsView.style.transform = 'scale(0.95) translateY(30px)';
+                stopProductsAutoPlay(); 
+                setTimeout(() => {
+                    productsView.style.display = 'none';
+                    productsView.style.opacity = '1';
+                    productsView.style.transform = 'none';
+                    homeView.style.display = 'flex';
+                    curvedGallerySection.style.display = 'block';
+                    if(testimonialsSection) testimonialsSection.style.display = 'block';
+                    contactSection.style.display = 'block';
+                    aboutView.style.display = 'flex';
+                    philosophySection.style.display = 'flex';
+                    setTimeout(() => {
+                        homeView.style.opacity = '1';
+                        homeView.style.transform = 'none';
+                        refreshHomeCarousel();
+                        startHomeAutoPlay(); 
+                        window.scrollTo(0,0);
+                        handleScrollEffects(); 
+                    }, 50);
+                }, 500);
+            }
+        }
+
+        function refreshCarousel() {
+            const infoHolder = document.getElementById('infoContentHolder');
+            const items = document.querySelectorAll('#carouselContainer .carousel-item');
+            const dots = document.querySelectorAll('.horizontal-nav-dots:not(#homeDots) .h-dot');
+
+            items.forEach((item, idx) => {
+                let offset = idx - activeIdx;
+                if (offset < -1) offset += totalItems;
+                if (offset > 1) offset -= totalItems;
+
+                if (offset === 0) {
+                    item.style.transform = 'translateX(0px) translateZ(120px) rotateY(0deg)';
+                    item.style.opacity = '1';
+                    item.style.zIndex = '5';
+                } else if (offset === 1 || offset === -2) {
+                    item.style.transform = 'translateX(200px) translateZ(0px) rotateY(-35deg) scale(0.9)';
+                    item.style.opacity = '0.4';
+                    item.style.zIndex = '3';
+                } else if (offset === -1 || offset === 2) {
+                    item.style.transform = 'translateX(-200px) translateZ(0px) rotateY(35deg) scale(0.9)';
+                    item.style.opacity = '0.4';
+                    item.style.zIndex = '3';
+                }
+            });
+
+            if(infoHolder) infoHolder.style.transform = `translateY(${-activeIdx * 140}px)`;
+            dots.forEach((dot, idx) => {
+                if(idx === activeIdx) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function jumpToSlide(idx) {
+            if(idx >= 0 && idx < totalItems) {
+                activeIdx = idx;
+                refreshCarousel();
+            }
+        }
+
+        function startProductsAutoPlay() {
+            stopProductsAutoPlay();
+            productsAutoPlayInterval = setInterval(() => {
+                activeIdx = (activeIdx + 1) % totalItems;
+                refreshCarousel();
+            }, 3500); 
+        }
+
+        function stopProductsAutoPlay() {
+            clearInterval(productsAutoPlayInterval);
+        }
+
+        function refreshHomeCarousel() {
+            const items = document.querySelectorAll('#homeCarouselTrack .carousel-item');
+            const dots = document.querySelectorAll('#homeDots .h-dot');
+
+            items.forEach((item, idx) => {
+                let offset = idx - activeHomeIdx;
+                
+                if (offset < -Math.floor(totalHomeItems / 2)) offset += totalHomeItems;
+                if (offset > Math.floor(totalHomeItems / 2)) offset -= totalHomeItems;
+
+                item.style.transition = 'transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease, z-index 0.8s';
+
+                if (offset === 0) {
+                    item.style.transform = 'translateX(0px) translateZ(120px) rotateY(0deg)';
+                    item.style.opacity = '1';
+                    item.style.zIndex = '5';
+                } else if (offset === 1) {
+                    item.style.transform = 'translateX(200px) translateZ(40px) rotateY(-30deg) scale(0.85)';
+                    item.style.opacity = '0.55';
+                    item.style.zIndex = '3';
+                } else if (offset === -1) {
+                    item.style.transform = 'translateX(-200px) translateZ(40px) rotateY(30deg) scale(0.85)';
+                    item.style.opacity = '0.55';
+                    item.style.zIndex = '3';
+                } else if (offset === 2) {
+                    item.style.transform = 'translateX(360px) translateZ(-40px) rotateY(-45deg) scale(0.7)';
+                    item.style.opacity = '0.25';
+                    item.style.zIndex = '2';
+                } else if (offset === -2) {
+                    item.style.transform = 'translateX(-360px) translateZ(-40px) rotateY(45deg) scale(0.7)';
+                    item.style.opacity = '0.25';
+                    item.style.zIndex = '2';
+                } else {
+                    item.style.transform = 'translateX(0px) translateZ(-200px) scale(0.5)';
+                    item.style.opacity = '0';
+                    item.style.zIndex = '1';
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                if(idx === activeHomeIdx) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function jumpToHomeSlide(idx) {
+            if(idx >= 0 && idx < totalHomeItems) {
+                activeHomeIdx = idx;
+                refreshHomeCarousel();
+            }
+        }
+
+        function startHomeAutoPlay() {
+            stopHomeAutoPlay();
+            homeAutoPlayInterval = setInterval(() => {
+                activeHomeIdx = (activeHomeIdx + 1) % totalHomeItems;
+                refreshHomeCarousel();
+            }, 3500);
+        }
+
+        function stopHomeAutoPlay() {
+            clearInterval(homeAutoPlayInterval);
+        }
+
+        function toggleThemeManual() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        function handleScrollEffects() {
+            const textContainer = document.getElementById('animatedText');
+            if (textContainer) {
+                const letters = textContainer.querySelectorAll('span');
+                let scrollPos = window.scrollY;
+
+                if (scrollPos > 30) {
+                    let factor = (scrollPos - 30) * 0.2; 
+                    letters.forEach((letter, index) => {
+                        let direction = index % 2 === 0 ? 1 : -1;
+                        let moveX = direction * factor * 0.6;
+                        let moveZ = factor * 0.9;
+                        let rotateY = direction * factor * 0.25;
+
+                        if (moveZ < 160) {
+                            letter.style.transform = `translateX(${moveX}px) translateZ(${moveZ}px) rotateY(${rotateY}deg)`;
+                            letter.style.opacity = `${1 - (moveZ / 350)}`;
+                        }
+                    });
+                } else {
+                    letters.forEach(letter => {
+                        letter.style.transform = `translateX(0px) translateZ(0px) rotateY(0deg)`;
+                        letter.style.opacity = `1`;
+                    });
+                }
+            }
+
+            triggerScrollReveal();
+        }
+
+        window.addEventListener('scroll', handleScrollEffects);
+
+        const homeCarouselTrack = document.getElementById('homeCarouselTrack');
+        let isDraggingHome = false;
+        let startHomeX = 0;
+        let curHomeX = 0;
+
+        homeCarouselTrack.addEventListener('pointerdown', (e) => {
+            isDraggingHome = true;
+            startHomeX = e.clientX;
+            curHomeX = e.clientX;
+            stopHomeAutoPlay(); 
+            homeCarouselTrack.setPointerCapture(e.pointerId);
+        });
+
+        homeCarouselTrack.addEventListener('pointermove', (e) => {
+            if (!isDraggingHome) return;
+            curHomeX = e.clientX;
+        });
+
+        homeCarouselTrack.addEventListener('pointerup', (e) => {
+            if (!isDraggingHome) return;
+            isDraggingHome = false;
+            let diffX = startHomeX - curHomeX;
+            if (Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    activeHomeIdx = (activeHomeIdx + 1) % totalHomeItems;
+                } else {
+                    activeHomeIdx = (activeHomeIdx - 1 + totalHomeItems) % totalHomeItems;
+                }
+                refreshHomeCarousel();
+            }
+            startHomeAutoPlay(); 
+        });
+
+        homeCarouselTrack.addEventListener('pointercancel', () => {
+            isDraggingHome = false;
+            startHomeAutoPlay();
+        });
+
+        const carouselTrack = document.getElementById('carouselTrack');
+        let isDraggingCarousel = false;
+        let startCarouselX = 0;
+        let curCarouselX = 0;
+
+        carouselTrack.addEventListener('pointerdown', (e) => {
+            isDraggingCarousel = true;
+            startCarouselX = e.clientX;
+            curCarouselX = e.clientX;
+            stopProductsAutoPlay(); 
+            carouselTrack.setPointerCapture(e.pointerId);
+        });
+
+        carouselTrack.addEventListener('pointermove', (e) => {
+            if (!isDraggingCarousel) return;
+            curCarouselX = e.clientX;
+        });
+
+        carouselTrack.addEventListener('pointerup', (e) => {
+            if (!isDraggingCarousel) return;
+            isDraggingCarousel = false;
+            let diffX = startCarouselX - curCarouselX;
+            if (Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    activeIdx = (activeIdx + 1) % totalItems;
+                } else {
+                    activeIdx = (activeIdx - 1 + totalItems) % totalItems;
+                }
+                refreshCarousel();
+            }
+            startProductsAutoPlay(); 
+        });
+
+        carouselTrack.addEventListener('pointercancel', () => {
+            isDraggingCarousel = false;
+            startProductsAutoPlay();
+        });
+
+        function scrollToContact() {
+            const contactSection = document.getElementById('contactSection');
+            if (contactSection.style.display === 'none') {
+                showPage('home');
+                setTimeout(() => { contactSection.scrollIntoView({ behavior: 'smooth' }); }, 600);
+            } else {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function toggleSearch(e) {
+            e.stopPropagation();
+            const container = document.getElementById('searchInputContainer');
+            container.classList.toggle('active');
+            if(container.classList.contains('active')) document.getElementById('perfumeSearch').focus();
+        }
+
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('searchInputContainer');
+            if(container && !container.contains(e.target)) container.classList.remove('active');
+        });
+
+        function handleSearch() {
+            const query = document.getElementById('perfumeSearch').value.toLowerCase();
+            const container = document.getElementById('searchResults');
+            container.innerHTML = "";
+            if (query.trim() === "") { container.classList.remove('active'); return; }
+            const filtered = perfumes.filter(p => p.name.toLowerCase().includes(query));
+            if (filtered.length > 0) {
+                container.classList.add('active');
+                filtered.forEach(p => {
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.onclick = () => { selectSearchResult(p.id); };
+                    div.innerHTML = `<img src="${p.img}"><div><b class="search-result-name">${p.name}</b><br><small class="search-result-category">${p.category}</small></div>`;
+                    container.appendChild(div);
+                });
+            }
+        }
+
+        function selectSearchResult(id) {
+            document.getElementById('searchInputContainer').classList.remove('active');
+            showPage('products'); jumpToSlide(id);
+        }
+
+        function triggerScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 80) el.classList.add('reveal-active');
+            });
+        }
+
+        function initPhysicsOrb(orbId, initialVx, initialVy) {
+            const orb = document.getElementById(orbId);
+            if(!orb) return;
+            
+            let posX = orb.offsetLeft;
+            let posY = orb.offsetTop;
+            let vx = initialVx;
+            let vy = initialVy;
+            let isDragging = false;
+            
+            let pX = 0, pY = 0;
+            let lastX = 0, lastY = 0;
+            let lastTime = 0;
+            
+            const friction = 0.975; 
+            const gravity = 0.04;
+            
+            function update() {
+                if (!isDragging) {
+                    vy += gravity;
+                    vx *= friction;
+                    vy *= friction;
+                    
+                    posX += vx; 
+                    posY += vy;
+                    
+                    const parentWidth = orb.parentElement.clientWidth;
+                    const parentHeight = orb.parentElement.clientHeight;
+                    
+                    if (posX <= 0) {
+                        posX = 0;
+                        vx *= -0.75; 
+                    } else if (posX >= parentWidth - orb.clientWidth) {
+                        posX = parentWidth - orb.clientWidth;
+                        vx *= -0.75;
+                    }
+                    
+                    if (posY <= 0) {
+                        posY = 0;
+                        vy *= -0.75;
+                    } else if (posY >= parentHeight - orb.clientHeight) {
+                        posY = parentHeight - orb.clientHeight;
+                        vy *= -0.75; 
+                        vx *= 0.96; 
+                    }
+                    
+                    orb.style.left = posX + 'px'; 
+                    orb.style.top = posY + 'px';
+                }
+                requestAnimationFrame(update);
+            }
+            
+            orb.addEventListener('pointerdown', (e) => { 
+                isDragging = true; 
+                pX = e.clientX; 
+                pY = e.clientY; 
+                lastX = e.clientX;
+                lastY = e.clientY;
+                lastTime = performance.now();
+                vx = 0; 
+                vy = 0;
+                orb.setPointerCapture(e.pointerId);
+            });
+            
+            orb.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                
+                let now = performance.now();
+                let dt = now - lastTime;
+                
+                let deltaX = e.clientX - pX; 
+                let deltaY = e.clientY - pY;
+                
+                posX += deltaX; 
+                posY += deltaY;
+                
+                pX = e.clientX; 
+                pY = e.clientY;
+                
+                orb.style.left = posX + 'px'; 
+                orb.style.top = posY + 'px';
+                
+                if (dt > 0) {
+                    vx = (e.clientX - lastX) / dt * 8; 
+                    vy = (e.clientY - lastY) / dt * 8;
+                }
+                
+                lastX = e.clientX;
+                lastY = e.clientY;
+                lastTime = now;
+            });
+            
+            orb.addEventListener('pointerup', () => {
+                isDragging = false;
+                const maxSpeed = 12;
+                let currentSpeed = Math.sqrt(vx*vx + vy*vy);
+                if (currentSpeed > maxSpeed) {
+                    vx = (vx / currentSpeed) * maxSpeed;
+                    vy = (vy / currentSpeed) * maxSpeed;
+                }
+            });
+            
+            orb.addEventListener('pointercancel', () => isDragging = false);
+            requestAnimationFrame(update);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initPhysicsOrb('orb1', 0.8, -0.4);
+            initPhysicsOrb('orb2', -0.6, 0.5);
+            refreshHomeCarousel(); 
+            startHomeAutoPlay(); 
+            triggerScrollReveal();
+        });
+    </script>
+</body>
+</html>
